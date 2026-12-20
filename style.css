@@ -1,0 +1,175 @@
+/* =====================================================
+   SKILL NEXUS - one simple style file for all pages
+   Pattern:  who to style { what to change: value; }
+   ===================================================== */
+
+/* 1. THE WHOLE PAGE */
+* {
+  box-sizing: border-box;            /* padding stays inside the box width */
+}
+body {
+  margin: 0;                         /* remove the default gap */
+  font-family: Arial, sans-serif;    /* text style */
+  background: #12161E;               /* page colour (dark blue) */
+  color: #D5DAE5;                    /* text colour (light grey) */
+  line-height: 1.6;                  /* space between lines */
+}
+
+h1, h2, h3 { color: #FFFFFF; }       /* all headings are white */
+h2 { margin-top: 45px; }             /* space above every section heading */
+a { color: #A08FFF; }                /* all links are violet */
+
+/* 2. HEADER AND MENU */
+header {
+  position: sticky;                  /* menu stays at the top while scrolling */
+  top: 0;
+  z-index: 10;                       /* menu stays above everything else */
+  background: #1B2130;
+  padding: 15px 30px;
+  display: flex;                     /* put logo and menu in one row */
+  justify-content: space-between;    /* logo on left, menu on right */
+  flex-wrap: wrap;                   /* on a small phone, go to next line */
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;             /* no underline */
+  display: flex;                     /* picture and name in one row */
+  align-items: center;               /* line them up in the middle */
+  gap: 10px;                         /* space between picture and name */
+}
+
+nav a {
+  display: inline-block;             /* a menu name never breaks into two lines */
+  margin-left: 15px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+nav a:hover { color: #A08FFF; }      /* menu turns violet when mouse is over it */
+
+/* 3. MAIN CONTENT */
+main {
+  max-width: 900px;                  /* not too wide on big screens */
+  margin: 0 auto;                    /* keep it in the centre */
+  padding: 20px;
+}
+
+/* 4. BUTTON (any link with class="button") */
+.button {
+  display: inline-block;
+  background: #A08FFF;
+  color: #12161E;
+  border: 2px solid #A08FFF;         /* violet outline */
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px;
+}
+
+/* second button: only an outline, no fill (class="button button-outline") */
+.button-outline {
+  background: transparent;
+  color: #A08FFF;
+}
+
+/* BIG BOX at the top of the home page (class="hero") */
+.hero {
+  text-align: center;                /* everything in the middle */
+  background: linear-gradient(135deg, #2B2458, #1B2130);  /* violet to dark blue */
+  border: 1px solid #4A4080;
+  border-radius: 12px;
+  padding: 50px 20px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: 44px;
+  margin: 15px 0;
+}
+
+.hero p {
+  max-width: 600px;                  /* short lines are easier to read */
+  margin: 0 auto 20px auto;
+  font-size: 18px;
+}
+
+/* 5. CARDS (boxes in a row) */
+.cards {
+  display: flex;                     /* boxes side by side */
+  flex-wrap: wrap;                   /* move to next line if no space */
+  gap: 15px;                         /* space between boxes */
+}
+
+.card {
+  background: #1B2130;
+  border: 1px solid #2A3142;
+  border-radius: 8px;
+  padding: 15px 20px;
+  flex: 1 1 250px;                   /* each box is about 250px wide */
+}
+
+/* 6. FORMS */
+label {
+  display: block;                    /* label on its own line */
+  margin-top: 15px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #2A3142;
+  border-radius: 6px;
+  background: #1B2130;
+  color: #FFFFFF;
+  font-size: 16px;
+}
+
+form button { margin-top: 20px; cursor: pointer; font-size: 16px; }
+
+/* 7. FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #2A3142;
+}
+
+footer a { margin: 0 10px; }         /* space between footer links */
+
+/* 8. EXTRA TOUCHES */
+
+/* small round labels like "100% free" */
+.tags span {
+  display: inline-block;
+  background: #12161E;
+  border: 1px solid #4A4080;
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin: 3px;
+  font-size: 14px;
+}
+
+/* big emoji at the top of a card */
+.icon { font-size: 32px; }
+
+/* a card that is also a link (the whole box is clickable) */
+a.card {
+  display: block;
+  text-decoration: none;
+  color: #D5DAE5;
+}
+
+/* cards and buttons react when the mouse touches them */
+.card:hover { border-color: #A08FFF; }
+.button:hover { opacity: 0.85; }
+
+/* a student quote */
+blockquote {
+  margin: 0 0 15px 0;
+  padding: 10px 20px;
+  border-left: 4px solid #A08FFF;    /* violet line on the left */
+  font-size: 18px;
+}
