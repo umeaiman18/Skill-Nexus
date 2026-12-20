@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skill Profile | Skill Nexus</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="logo.svg">
+  <link rel="icon" href="images/logo.svg">
 </head>
 <body>
 
   <!-- HEADER: same on every page -->
   <header>
-    <a href="index.html" class="logo"><img src="images/logo.svg" alt="" height="28"> Skill Nexus</a>
+    <a href="index.html" class="logo"><img src="logo.svg" alt="" height="28"> Skill Nexus</a>
     <nav>
       <a href="index.html">Home</a>
-      <a href="browse.html">Browse Skills</a>
+      <a href="browse.html" class="active">Browse Skills</a>
       <a href="offer.html">Offer a Skill</a>
       <a href="how-it-works.html">How It Works</a>
       <a href="stories.html">Stories</a>
@@ -24,33 +24,77 @@
 
   <main>
 
-    <h1>Graphic design with Sara</h1>
-    <p>Level: Intermediate. Sara wants to learn coding in return.</p>
+    <h1 id="title">Graphic design with Sara</h1>
+    <p id="intro">Level: Intermediate. Sara wants to learn coding in return.</p>
 
     <h2>What you will learn</h2>
-    <ul>
+    <ul id="learn-list">
       <li>Using colours and fonts well.</li>
       <li>Making a poster from start to finish.</li>
       <li>Free tools you can use on your phone or laptop.</li>
     </ul>
 
     <h2>Send a swap request</h2>
-    <form>
+    <form id="swap-form">
       <label for="name">Your name</label>
       <input type="text" id="name" required>
 
       <label for="email">Your email</label>
       <input type="email" id="email" required>
 
-      <label for="teach">Skill you can teach Sara</label>
+      <label for="teach" id="teach-label">Skill you can teach Sara</label>
       <input type="text" id="teach" placeholder="e.g. Python coding" required>
 
       <button type="submit" class="button">Send request</button>
     </form>
 
+    <p id="thanks" class="notice" hidden>Request sent! This is a demo site, so nothing is saved.</p>
+
     <p><a href="browse.html">Back to all skills</a></p>
 
   </main>
+
+  <script>
+    // Each profile is stored here. The page picks one using the link (skill.html?s=guitar).
+    var skills = {
+      "graphic-design": { teacher: "Sara", title: "Graphic design", level: "Intermediate", wants: "coding", example: "Python coding",
+        learn: ["Using colours and fonts well.", "Making a poster from start to finish.", "Free tools you can use on your phone or laptop."] },
+      "guitar": { teacher: "Ali", title: "Guitar", level: "Intermediate", wants: "English", example: "English speaking",
+        learn: ["Holding the guitar and tuning it.", "Playing your first chords.", "Strumming a simple song."] },
+      "photo-editing": { teacher: "Hina", title: "Photo editing", level: "Intermediate", wants: "cooking", example: "Cooking",
+        learn: ["Fixing light and colour.", "Removing small mistakes from photos.", "Free editing apps for your phone."] },
+      "python": { teacher: "Usman", title: "Python coding", level: "Expert", wants: "graphic design", example: "Graphic design",
+        learn: ["Writing your first program.", "Using variables, loops and functions.", "Solving small practice problems."] },
+      "english": { teacher: "Maryam", title: "English speaking", level: "Expert", wants: "guitar", example: "Guitar",
+        learn: ["Speaking with more confidence.", "Common phrases for daily life.", "Improving your pronunciation."] },
+      "cooking": { teacher: "Zara", title: "Cooking", level: "Beginner", wants: "photo editing", example: "Photo editing",
+        learn: ["Easy meals with simple ingredients.", "Basic kitchen safety.", "Cooking on a student budget."] }
+    };
+
+    var key = new URLSearchParams(window.location.search).get("s");
+    var s = skills[key] || skills["graphic-design"];
+
+    document.title = s.title + " with " + s.teacher + " | Skill Nexus";
+    document.getElementById("title").textContent = s.title + " with " + s.teacher;
+    document.getElementById("intro").textContent = "Level: " + s.level + ". " + s.teacher + " wants to learn " + s.wants + " in return.";
+    document.getElementById("teach-label").textContent = "Skill you can teach " + s.teacher;
+    document.getElementById("teach").placeholder = "e.g. " + s.example;
+
+    var list = document.getElementById("learn-list");
+    list.innerHTML = "";
+    s.learn.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      list.appendChild(li);
+    });
+
+    // Demo only: show a thank-you message instead of sending the form
+    document.getElementById("swap-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      this.hidden = true;
+      document.getElementById("thanks").hidden = false;
+    });
+  </script>
 
   <!-- FOOTER: same on every page (links to all pages) -->
   <footer>

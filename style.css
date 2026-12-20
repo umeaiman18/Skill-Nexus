@@ -1,3 +1,4 @@
+
 /* =====================================================
    SKILL NEXUS - one simple style file for all pages
    Pattern:  who to style { what to change: value; }
@@ -31,13 +32,9 @@ header {
   flex-wrap: wrap;                   /* on a small phone, go to next line */
 }
 
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  text-decoration: none;             /* no underline */
-  display: flex;                     /* picture and name in one row */
-  align-items: center;               /* line them up in the middle */
-  gap: 10px;                         /* space between picture and name */
+.logo img {
+  height: 32px;
+  width: auto;
 }
 
 nav a {
@@ -173,3 +170,47 @@ blockquote {
   border-left: 4px solid #A08FFF;    /* violet line on the left */
   font-size: 18px;
 }
+
+/* 9. SMALL EXTRAS FOR THE MULTI-PAGE VERSION */
+
+/* the page you are on is violet in the menu */
+nav a.active { color: #A08FFF; font-weight: bold; }
+
+/* hidden things (thank-you message before sending) stay hidden */
+[hidden] { display: none !important; }
+
+/* thank-you message after sending a form */
+.notice {
+  background: #1B2130;
+  border: 1px solid #A08FFF;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-top: 20px;
+}
+
+/* contact page: two boxes side by side */
+.two-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.two-col > div {
+  background: #1B2130;
+  border: 1px solid #2A3142;
+  border-radius: 8px;
+  padding: 15px 20px;
+  flex: 1 1 250px;
+}
+
+/* small round label above a contact box */
+.tag {
+  display: inline-block;
+  border: 1px solid #4A4080;
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+main > section { margin-top: 30px; }
+
